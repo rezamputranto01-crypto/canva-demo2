@@ -1,0 +1,55 @@
+// Get canvas element
+const canvas = document.getElementById("canvas");
+
+// Add text element
+function addText() {
+  const text = document.createElement("div");
+  text.className = "draggable";
+  text.innerText = "New Text";
+  text.style.top = "100px";
+  text.style.left = "100px";
+  canvas.appendChild(text);
+  makeDraggable(text);
+}
+
+// Add shape element
+function addShape() {
+  const shape = document.createElement("div");
+  shape.className = "draggable";
+  shape.style.width = "100px";
+  shape.style.height = "100px";
+  shape.style.background = "#42a5f5";
+  shape.style.borderRadius = "10px";
+  shape.style.top = "150px";
+  shape.style.left = "150px";
+  canvas.appendChild(shape);
+  makeDraggable(shape);
+}
+
+// Clear all (except logo)
+function clearCanvas() {
+  [...canvas.querySelectorAll(".draggable")].forEach(el => el.remove());
+}
+
+// Drag and drop logic
+function makeDraggable(element) {
+  let isDragging = false;
+  let offsetX, offsetY;
+
+  element.addEventListener("mousedown", e => {
+    isDragging = true;
+    offsetX = e.offsetX;
+    offsetY = e.offsetY;
+  });
+
+  document.addEventListener("mousemove", e => {
+    if (isDragging) {
+      element.style.left = (e.pageX - canvas.offsetLeft - offsetX) + "px";
+      element.style.top = (e.pageY - canvas.offsetTop - offsetY) + "px";
+    }
+  });
+
+  document.addEventListener("mouseup", () => {
+    isDragging = false;
+  });
+}
